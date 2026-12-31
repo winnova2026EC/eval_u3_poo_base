@@ -1,0 +1,16 @@
+{
+  "validar-java": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python hooks/validar_java.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
