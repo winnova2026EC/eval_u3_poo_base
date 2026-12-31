@@ -17,6 +17,22 @@ public class ServicioRecepcionMp {
      */
     public boolean registrarLote(Recepcion recepcion, RecepcionDetalle detalle) {
         // TODO 2: Implemente aqui el control estructurado de excepciones y registro.
-        return false;
+        try {
+            validador.validar(detalle);
+            recepcion.agregarDetalle(detalle);
+            notificador.notificar(
+                "Lote registrado: " + detalle.getProducto().getNombre() + " (" + detalle.getPeso() + " kg)."
+            );
+            return true;
+        } catch (PesoFueraDeRangoException ex) {
+            notificador.notificar("Error de rango al registrar lote: " + ex.getMessage());
+            return false;
+        } catch (DatosRecepcionInvalidosException ex) {
+            notificador.notificar("Error de datos al registrar lote: " + ex.getMessage());
+            return false;
+        } catch (RecepcionMpException ex) {
+            notificador.notificar("Error de negocio al registrar lote: " + ex.getMessage());
+            return false;
+        }
     }
 }
